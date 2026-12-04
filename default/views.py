@@ -1,3 +1,28 @@
 from django.shortcuts import render
-
+from .models import Poll, option
+from django.views.generic import ListView, DetailView, RedirectView
+from django.urls import reverse
 # Create your views here.
+
+def poll_list(req):
+    polls = Poll.objects.all()
+    return render(req, "list.html", {"poll_list": polls, })
+
+class POllList(ListView):
+    model = Poll
+
+
+class Pollview(DetailView):
+    model = Poll
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["option_list"] = option.objects.filter(poll_id = self.object.id)
+        return ctx 
+
+class PollVote(RedirectView):
+    def get_redirect_url(self, *args, **kwargs):
+        opt = option.objects.get(id = self.kwargs['oid'])
+        opt.count += 1
+        opt.save()
+        return reverse('pv', args=[opt.poll_id])

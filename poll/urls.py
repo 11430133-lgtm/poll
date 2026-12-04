@@ -19,5 +19,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    #   path("poll/", include("default.urls"))  #fro every default.urls there will be poll/ added at the front
+    path("poll/", include("default.urls"))  #fro every default.urls there will be poll/ added at the front
 ]
