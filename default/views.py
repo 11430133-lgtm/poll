@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from .models import Poll, option
-from django.views.generic import ListView, DetailView, RedirectView
-from django.urls import reverse
+from django.views.generic import ListView, DetailView, RedirectView, UpdateView, CreateView, DeleteView
+from django.urls import reverse, reverse_lazy
 # Create your views here.
 
 def poll_list(req):
@@ -26,3 +26,12 @@ class PollVote(RedirectView):
         opt.count += 1
         opt.save()
         return reverse('pv', args=[opt.poll_id])
+
+class PollCreate(CreateView):
+    model = Poll
+    fields = '__all__'
+    # fields = ['subject', 'desc']
+    # success_url = reverse_lazy('pl')  #導向固定位址直接用 success_url 屬性指定
+
+    def get_success_url(self):
+        return reverse_lazy('pv', kwargs = {'pk':self.object.id})
